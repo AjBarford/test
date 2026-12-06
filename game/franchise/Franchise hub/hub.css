@@ -1,0 +1,213 @@
+
+/* =====================================================
+   GRIDIRON BLITZ — FRANCHISE HUB NEWS
+   Retro 2-D sports broadcast styling
+   ===================================================== */
+
+:root {
+  --hub-news-bg: #0b1421;
+  --hub-news-panel: #111f30;
+  --hub-news-border: #344b65;
+  --hub-news-text: #edf3fc;
+  --hub-news-muted: #a8b7ca;
+  --hub-news-accent: var(--team-secondary, #ffcc00);
+
+  --hub-rumor: #ffb454;
+  --hub-trade: #64d9ff;
+  --hub-retire: #ff8585;
+  --hub-injury: #ffad70;
+}
+
+/* News feed scrollbar */
+.hub-news {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hub-news-accent) var(--hub-news-bg);
+  overscroll-behavior: contain;
+}
+
+.hub-news::-webkit-scrollbar {
+  width: 9px;
+}
+
+.hub-news::-webkit-scrollbar-track {
+  background: var(--hub-news-bg);
+  border-left: 1px solid var(--hub-news-border);
+}
+
+.hub-news::-webkit-scrollbar-thumb {
+  background: var(--hub-news-accent);
+  border: 2px solid var(--hub-news-bg);
+  border-radius: 0;
+}
+
+.hub-news::-webkit-scrollbar-thumb:hover {
+  filter: brightness(1.2);
+}
+
+/* Individual news stories */
+.hub-news-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 42px;
+  padding: 8px 10px;
+
+  color: var(--hub-news-text);
+  background: transparent;
+  border-bottom: 1px solid rgba(120, 150, 185, 0.18);
+
+  font-size: 13px;
+  line-height: 1.45;
+
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.hub-news-item:hover {
+  background: rgba(105, 160, 220, 0.14);
+  border-bottom-color: var(--hub-news-accent);
+  transform: translateX(2px);
+}
+
+.hub-news-item:focus-visible {
+  outline: 2px solid var(--hub-news-accent);
+  outline-offset: -2px;
+  background: rgba(105, 160, 220, 0.12);
+}
+
+.hub-news-item:last-child {
+  border-bottom: none;
+}
+
+/* Story category labels */
+.hub-news-tag {
+  flex: 0 0 auto;
+  min-width: 68px;
+  padding: 4px 7px;
+
+  color: var(--hub-news-accent);
+  background: rgba(255, 204, 0, 0.12);
+  border: 1px solid var(--hub-news-accent);
+
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.6px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Category colors */
+.hub-news-tag.rumor {
+  color: var(--hub-rumor);
+  background: rgba(255, 180, 84, 0.12);
+  border-color: rgba(255, 180, 84, 0.65);
+}
+
+.hub-news-tag.trade {
+  color: var(--hub-trade);
+  background: rgba(100, 217, 255, 0.12);
+  border-color: rgba(100, 217, 255, 0.65);
+}
+
+.hub-news-tag.retire {
+  color: var(--hub-retire);
+  background: rgba(255, 133, 133, 0.12);
+  border-color: rgba(255, 133, 133, 0.65);
+}
+
+.hub-news-tag.injury {
+  color: var(--hub-injury);
+  background: rgba(255, 173, 112, 0.12);
+  border-color: rgba(255, 173, 112, 0.65);
+}
+
+/* News headline / story text */
+.hub-news-item > span,
+.hub-news-item > p {
+  min-width: 0;
+  flex: 1 1 auto;
+  color: var(--hub-news-text);
+  overflow-wrap: anywhere;
+}
+
+/* Timestamp */
+.hub-news-time {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding-left: 8px;
+
+  color: var(--hub-news-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Optional empty-feed message */
+.hub-news-empty {
+  padding: 18px 12px;
+  color: var(--hub-news-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Optional section heading */
+.hub-news-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 10px 12px;
+  color: var(--hub-news-accent);
+  background: var(--hub-news-panel);
+  border-bottom: 2px solid var(--hub-news-accent);
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Mobile readability */
+@media (max-width: 600px) {
+  .hub-news-item {
+    gap: 8px;
+    min-height: 46px;
+    padding: 9px 7px;
+    font-size: 13px;
+  }
+
+  .hub-news-tag {
+    min-width: 62px;
+    font-size: 10px;
+  }
+
+  .hub-news-time {
+    font-size: 10px;
+  }
+}
+
+/* Respect reduced-motion accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+  .hub-news-item {
+    transition: none;
+  }
+}
+
+/* High contrast accessibility */
+@media (prefers-contrast: more) {
+  .hub-news-item {
+    border-bottom: 1px solid var(--hub-news-muted);
+  }
+
+  .hub-news-tag {
+    border-width: 2px;
+  }
+
+  .hub-news-time {
+    color: var(--hub-news-text);
+  }
+}
