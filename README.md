@@ -11,6 +11,8 @@ npm run dev
 
 Open the local URL printed by Vite and choose **Play as Guest**. The full game engine is loaded only when you start, then every existing mode is available from the in-game menu.
 
+The GitHub Pages workflow publishes the game at `https://ajbarford.github.io/test/` when the game changes are pushed to `main`.
+
 ## Controls
 
 - **Move:** WASD or arrow keys
