@@ -42,6 +42,33 @@ kbd, .eyebrow, .topbar-meta, .phase-badge, .game-foot, .page-footer > span {
 .phase-badge { padding: 7px 10px; border: 1px solid #394739; border-radius: 4px; color: var(--lime); font-size: 8px; }
 .field-frame { overflow: hidden; border: 1px solid #405140; border-radius: 8px; background: #092512; box-shadow: 0 20px 60px #0003; }
 canvas { display: block; width: 100%; aspect-ratio: 16 / 9; image-rendering: pixelated; touch-action: none; outline: none; }
+.canvas-menu { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 18px 4.2% 12px; overflow: auto; background: radial-gradient(ellipse at 50% 7%, #275a7966, transparent 37%), linear-gradient(180deg, #081427 0%, #091221 74%, #050a12 100%); color: #eef4fa; }
+.canvas-menu[hidden] { display: none; }
+.canvas-menu::before { position: absolute; inset: 0; z-index: 0; background: repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 5px), linear-gradient(180deg, transparent 78%, #24609b29 78.1%); content: ""; pointer-events: none; }
+.canvas-menu > * { position: relative; z-index: 1; }
+.canvas-menu-header { display: flex; min-height: 76px; justify-content: center; align-items: flex-start; }
+.game-wordmark { color: #ffe438; font: 800 clamp(18px, 3vw, 29px) "Cascadia Mono", "SFMono-Regular", Consolas, monospace; letter-spacing: .045em; text-align: center; text-shadow: 0 0 20px #2b83d888; }
+.game-wordmark span { display: block; margin-top: 3px; color: #cfdef2; font-size: 10px; letter-spacing: .15em; text-shadow: none; }
+.game-wallet { position: absolute; top: 2px; right: 0; padding: 6px 12px; border: 1px solid #a68b3980; color: #ffe438; font: 10px "Cascadia Mono", "SFMono-Regular", Consolas, monospace; }
+.canvas-menu-account { display: flex; min-height: 39px; align-items: center; gap: 9px; margin: 0 2.8% 12px; padding: 7px 10px; border: 1px solid #293852; background: #08101fdd; color: #dce5f0; font: 700 10px "Cascadia Mono", "SFMono-Regular", Consolas, monospace; letter-spacing: .05em; }
+.account-marker { width: 4px; height: 22px; background: #f5a623; }
+.menu-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0 1.5%; }
+.menu-option { display: flex; min-height: clamp(46px, 8vw, 60px); align-items: center; justify-content: space-between; gap: 4px; padding: 8px 9px; border: 1px solid #39465d; border-left: 4px solid #4d8cf1; background: #111c30ed; color: #e6edf7; text-align: left; cursor: pointer; transition: background .12s, border-color .12s, transform .12s; }
+.menu-option:hover, .menu-option.is-focused { border-color: #9dc5ff; background: #274364; transform: translateY(-1px); }
+.menu-option-primary, .menu-option.is-focused.menu-option-primary { border-color: #d6aa39; border-left-color: #ffda47; background: #574721d9; }
+.menu-option-franchise { border-left-color: #bd9146; }
+.menu-option-career { border-left-color: #9f8cce; }
+.menu-option-practice { border-left-color: #54b7a5; }
+.menu-option-playoff { border-left-color: #ef776c; }
+.menu-option-copy { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
+.menu-option-copy strong { font: 700 clamp(8px, 1.25vw, 12px) "Cascadia Mono", "SFMono-Regular", Consolas, monospace; }
+.menu-option-copy small { overflow: hidden; color: #93a2b8; font: 9px "Cascadia Mono", "SFMono-Regular", Consolas, monospace; text-overflow: ellipsis; white-space: nowrap; }
+.menu-option-shortcut { align-self: flex-start; color: #93a2b8; font: 8px "Cascadia Mono", "SFMono-Regular", Consolas, monospace; }
+.canvas-menu-footer { display: flex; justify-content: space-between; gap: 8px; margin: auto 0 0; padding-top: 12px; }
+.menu-footer-button { padding: 8px 10px; border: 1px solid #39465d; background: #101a2b; color: #c3d0e2; font: 8px "Cascadia Mono", "SFMono-Regular", Consolas, monospace; letter-spacing: .07em; cursor: pointer; }
+.menu-footer-button span { margin-left: 5px; color: #8492a8; font-size: 7px; }
+.menu-sign-out { color: #ed8792; }
+.canvas-menu button:focus-visible { outline: 2px solid #ffe438; outline-offset: 2px; }
 .launch-card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 8% 10%; background: linear-gradient(90deg, #0d1914f2 0%, #0d1914d9 48%, #0d191430 100%); transition: opacity .2s ease, visibility .2s ease; }
 .field-frame { position: relative; }
 .launch-card.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -103,6 +130,20 @@ kbd { display: inline-grid; min-width: 20px; height: 20px; place-items: center; 
   .game-heading h1 { font-size: 24px; }
   .eyebrow, .phase-badge { font-size: 7px; }
   .field-frame { border-radius: 5px; }
+  .canvas-menu { padding: 10px 3% 7px; }
+  .canvas-menu-header { min-height: 44px; }
+  .game-wordmark span { margin-top: 1px; font-size: 7px; }
+  .game-wallet { top: 0; padding: 4px 5px; font-size: 7px; }
+  .canvas-menu-account { min-height: 24px; margin: 0 1% 6px; padding: 4px 6px; font-size: 7px; }
+  .account-marker { height: 14px; }
+  .menu-options { gap: 4px; margin: 0; }
+  .menu-option { min-height: 31px; padding: 4px; border-left-width: 2px; }
+  .menu-option-copy { gap: 1px; }
+  .menu-option-copy strong { font-size: clamp(6px, 1.8vw, 8px); }
+  .menu-option-copy small { font-size: 6px; }
+  .menu-option-shortcut { font-size: 6px; }
+  .canvas-menu-footer { padding-top: 5px; }
+  .menu-footer-button { padding: 5px 6px; font-size: 6px; }
   .launch-card { padding: 7%; }
   .launch-card h2 { margin: 8px 0; font-size: clamp(24px, 7vw, 38px); }
   .launch-card > p:not(.launch-error) { max-width: 270px; margin-bottom: 12px; font-size: 9px; }

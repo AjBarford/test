@@ -1,4 +1,5 @@
 import type { GameEngine } from './GameEngine';
+import { MainMenuController } from './ui/mainMenuController';
 import type { GamePhase } from './types';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#game-canvas');
@@ -8,8 +9,9 @@ const helpDialog = document.querySelector<HTMLDialogElement>('#help-dialog');
 const launchCard = document.querySelector<HTMLElement>('#launch-card');
 const launchButton = document.querySelector<HTMLButtonElement>('#launch-button');
 const launchError = document.querySelector<HTMLElement>('#launch-error');
+const mainMenuElement = document.querySelector<HTMLElement>('#main-menu');
 
-if (!canvas || !phaseBadge || !phaseCaption || !helpDialog || !launchCard || !launchButton || !launchError) {
+if (!canvas || !phaseBadge || !phaseCaption || !helpDialog || !launchCard || !launchButton || !launchError || !mainMenuElement) {
   throw new Error('Gridiron Blitz could not initialize: a required page element is missing.');
 }
 
@@ -25,6 +27,11 @@ let loading = false;
 let frameId = 0;
 let lastFrame = 0;
 let lastPhase: GamePhase | null = null;
+const mainMenu = new MainMenuController(mainMenuElement, (id) => {
+  if (!game) return;
+  if (id === 'highlights' || id === 'sign-out') game.activateMainMenuAction(id);
+  else game.activateMainMenuOption(id);
+});
 
 function frame(timestamp: number): void {
   if (!game) return;
@@ -34,6 +41,7 @@ function frame(timestamp: number): void {
   game.render();
 
   const phase = game.getPhase();
+  mainMenu.update(game.getMainMenuView());
   if (phase !== lastPhase) {
     phaseBadge.textContent = phase.replaceAll('_', ' ').toUpperCase();
     phaseCaption.textContent = phase === 'main_menu'
@@ -150,12 +158,14 @@ helpDialog.addEventListener('click', (event) => {
 });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
+    game?.releaseAllInputs();
     for (const button of touchKeys) {
       const key = button.dataset.key;
       if (key) game?.injectKeyUp(key);
     }
   }
 });
+window.addEventListener('blur', () => game?.releaseAllInputs());
 
 frameId = requestAnimationFrame(frame);
 window.addEventListener('pagehide', () => {

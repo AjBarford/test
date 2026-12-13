@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - copilot/gridiron-game-shell
     paths:
       - index.html
       - game/**
@@ -30,6 +29,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run typecheck
       - run: npm run build -- --base=/test/
       - uses: actions/upload-pages-artifact@v3
         with:

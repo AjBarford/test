@@ -30,6 +30,63 @@
         </div>
         <div class="field-frame">
           <canvas id="game-canvas" width="960" height="540" aria-label="Gridiron Blitz football game. Use the arrow keys or WASD to move."></canvas>
+          <section class="canvas-menu" id="main-menu" aria-label="Main game menu" hidden>
+            <header class="canvas-menu-header">
+              <div class="game-wordmark">GRIDIRON BLITZ<span>CHOOSE A MODE</span></div>
+              <span class="game-wallet" data-menu-wallet>0 GC</span>
+            </header>
+            <div class="canvas-menu-account"><span class="account-marker"></span><span data-menu-greeting>WELCOME, COACH</span></div>
+            <nav class="menu-options" aria-label="Game modes">
+              <button type="button" class="menu-option menu-option-primary" data-menu-option="play_now" aria-current="false">
+                <span class="menu-option-copy"><strong>PLAY NOW</strong><small>Quick match</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">1</span>
+              </button>
+              <button type="button" class="menu-option menu-option-franchise" data-menu-option="franchise" aria-current="false">
+                <span class="menu-option-copy"><strong>FRANCHISE</strong><small>Build a dynasty</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">2</span>
+              </button>
+              <button type="button" class="menu-option menu-option-career" data-menu-option="career" aria-current="false">
+                <span class="menu-option-copy"><strong>CAREER</strong><small>Create your player</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">3</span>
+              </button>
+              <button type="button" class="menu-option menu-option-practice" data-menu-option="practice" aria-current="false">
+                <span class="menu-option-copy"><strong>PRACTICE</strong><small>Drills and tutorial</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">4</span>
+              </button>
+              <button type="button" class="menu-option menu-option-playoff" data-menu-option="playoff" aria-current="false">
+                <span class="menu-option-copy"><strong>PLAYOFFS</strong><small>Bracket mode</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">5</span>
+              </button>
+              <button type="button" class="menu-option" data-menu-option="legends" aria-current="false">
+                <span class="menu-option-copy"><strong>LEGENDS</strong><small>Classic matchups</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">6</span>
+              </button>
+              <button type="button" class="menu-option" data-menu-option="store" aria-current="false">
+                <span class="menu-option-copy"><strong>STORE</strong><small>Gear and upgrades</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">7</span>
+              </button>
+              <button type="button" class="menu-option" data-menu-option="customization" aria-current="false">
+                <span class="menu-option-copy"><strong>CUSTOMIZE</strong><small>Teams and players</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">8</span>
+              </button>
+              <button type="button" class="menu-option" data-menu-option="challenges" aria-current="false">
+                <span class="menu-option-copy"><strong>CHALLENGES</strong><small>Skill trials</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">9</span>
+              </button>
+              <button type="button" class="menu-option" data-menu-option="stats" aria-current="false">
+                <span class="menu-option-copy"><strong>STATS</strong><small>Records and ranks</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">10</span>
+              </button>
+              <button type="button" class="menu-option" data-menu-option="settings" aria-current="false">
+                <span class="menu-option-copy"><strong>SETTINGS</strong><small>Options and sliders</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">11</span>
+              </button>
+            </nav>
+            <footer class="canvas-menu-footer">
+              <button type="button" class="menu-footer-button" data-menu-action="highlights">HIGHLIGHTS <span>PLAY FIRST</span></button>
+              <button type="button" class="menu-footer-button menu-sign-out" data-menu-action="sign-out">SIGN OUT</button>
+            </footer>
+          </section>
           <div class="launch-card" id="launch-card">
             <span class="eyebrow">YOUR GAME NIGHT STARTS HERE</span>
             <h2>Pick your path.<br><span>Play your game.</span></h2>

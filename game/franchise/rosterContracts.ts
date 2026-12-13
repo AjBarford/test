@@ -92,16 +92,22 @@ export const TRADE_PICK_VALUES: Record<number, number> = {
   3: 20,
 };
 
+const TRADE_PRODUCTION_STATS = [
+  'cmp', 'att', 'pct', 'pyds', 'ptd', 'pint', 'rtg',
+  'ratt', 'ryds', 'rtd', 'rec', 'recyds', 'rectd',
+  'sk', 'tck', 'int', 'pdef',
+] as const;
+
 export function tradePlayerValue(player: RatedPlayer, fr: FranchiseState): number {
   const age = player.age ?? 26;
   const ageFactor = Math.max(0.72, Math.min(1.18, 1 + (26 - age) * 0.025));
   const ovr = Number(player.ovr ?? 50);
   const potential = Number(player.potential ?? ovr);
-  const recent = player.careerStats?.[player.careerStats.length - 1] as Record<string, unknown> | undefined;
+  const recent = player.careerStats?.[player.careerStats.length - 1];
   let production = 0;
   if (recent) {
-    for (const [key, raw] of Object.entries(recent)) {
-      if (key === 'year' || key === 'team' || key === 'gp' || key === 'gs') continue;
+    for (const key of TRADE_PRODUCTION_STATS) {
+      const raw = recent[key];
       if (typeof raw === 'number' && Number.isFinite(raw) && raw > 0) {
         production += Math.min(7, Math.sqrt(raw) * 0.62);
       }

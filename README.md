@@ -26,7 +26,10 @@ The GitHub Pages workflow publishes the game at `https://ajbarford.github.io/tes
 
 - `game/GameEngine.ts` — the complete game simulation and in-game screens
 - `game/main.ts` — browser input, rendering loop, and mobile-control bridge
-- `game/app.css` — responsive app shell around the game canvas
+- `index.html` / `game/app.css` — static, accessible main-menu markup and presentation
+- `game/ui/mainMenuController.ts` — binds HTML controls to engine actions and live state
+- `game/app.css` — responsive app shell and browser-rendered main menu
 - `game/v2/` — modular engine workbench; it is separate from the main game
 
 Run `npm run build` to create the production bundle in `dist/`.
+Run `npm run typecheck` to check the TypeScript sources.
