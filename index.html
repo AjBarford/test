@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101812">
+    <meta name="description" content="Gridiron Blitz — a pixel-art American football game.">
+    <title>Gridiron Blitz</title>
+    <link rel="icon" href="./game/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./game/app.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Gridiron Blitz home">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <span>GRIDIRON <span class="brand-light">BLITZ</span></span>
+        </a>
+        <div class="topbar-meta"><span class="live-dot"></span> PIXEL FOOTBALL <span class="meta-divider">/</span> ARCADE</div>
+        <button class="icon-button" id="fullscreen-button" type="button" aria-label="Toggle fullscreen">⛶</button>
+      </header>
+
+      <section class="game-shell" aria-label="Gridiron Blitz game">
+        <div class="game-heading">
+          <div>
+            <span class="eyebrow">AMERICAN FOOTBALL · 2D PIXEL GAME</span>
+            <h1>Friday night lights.</h1>
+          </div>
+          <span class="phase-badge" id="phase-badge">MAIN MENU</span>
+        </div>
+        <div class="field-frame">
+          <canvas id="game-canvas" width="960" height="540" aria-label="Gridiron Blitz football game. Use the arrow keys or WASD to move."></canvas>
+          <section class="canvas-menu" id="main-menu" aria-label="Main game menu" hidden>
+            <header class="canvas-menu-header">
+              <div class="game-wordmark">GRIDIRON BLITZ<span>CHOOSE A MODE</span></div>
+              <span class="game-wallet" data-menu-wallet>0 GC</span>
+            </header>
+            <div class="canvas-menu-account"><span class="account-marker"></span><span data-menu-greeting>WELCOME, COACH</span></div>
+            <nav class="menu-options" aria-label="Game modes">
+              <button type="button" class="menu-option menu-option-primary" data-menu-option="play_now" aria-current="false">
+                <span class="menu-option-copy"><strong>PLAY NOW</strong><small>Quick match</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">1</span>
+              </button>
+              <button type="button" class="menu-option menu-option-franchise" data-menu-option="franchise" aria-current="false">
+                <span class="menu-option-copy"><strong>FRANCHISE</strong><small>Build a dynasty</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">2</span>
+              </button>
+              <button type="button" class="menu-option menu-option-career" data-menu-option="career" aria-current="false">
+                <span class="menu-option-copy"><strong>CAREER</strong><small>Create your player</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">3</span>
+              </button>
+              <button type="button" class="menu-option menu-option-practice" data-menu-option="practice" aria-current="false">
+                <span class="menu-option-copy"><strong>PRACTICE</strong><small>Drills and tutorial</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">4</span>
+              </button>
+              <button type="button" class="menu-option menu-option-playoff" data-menu-option="playoff" aria-current="false">
+                <span class="menu-option-copy"><strong>PLAYOFFS</strong><small>Bracket mode</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">5</span>
+              </button>
+              <button type="button" class="menu-option" data-menu-option="legends" aria-current="false">
+                <span class="menu-option-copy"><strong>LEGENDS</strong><small>Classic matchups</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">6</span>
+              </button>
+              <button type="button" class="menu-option" data-menu-option="store" aria-current="false">
+                <span class="menu-option-copy"><strong>STORE</strong><small>Gear and upgrades</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">7</span>
+              </button>
+              <button type="button" class="menu-option" data-menu-option="customization" aria-current="false">
+                <span class="menu-option-copy"><strong>CUSTOMIZE</strong><small>Teams and players</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">8</span>
+              </button>
+              <button type="button" class="menu-option" data-menu-option="challenges" aria-current="false">
+                <span class="menu-option-copy"><strong>CHALLENGES</strong><small>Skill trials</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">9</span>
+              </button>
+              <button type="button" class="menu-option" data-menu-option="stats" aria-current="false">
+                <span class="menu-option-copy"><strong>STATS</strong><small>Records and ranks</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">10</span>
+              </button>
+              <button type="button" class="menu-option" data-menu-option="settings" aria-current="false">
+                <span class="menu-option-copy"><strong>SETTINGS</strong><small>Options and sliders</small></span>
+                <span class="menu-option-shortcut" aria-hidden="true">11</span>
+              </button>
+            </nav>
+            <footer class="canvas-menu-footer">
+              <button type="button" class="menu-footer-button" data-menu-action="highlights">HIGHLIGHTS <span>PLAY FIRST</span></button>
+              <button type="button" class="menu-footer-button menu-sign-out" data-menu-action="sign-out">SIGN OUT</button>
+            </footer>
+          </section>
+          <div class="launch-card" id="launch-card">
+            <span class="eyebrow">YOUR GAME NIGHT STARTS HERE</span>
+            <h2>Pick your path.<br><span>Play your game.</span></h2>
+            <p>Franchise, career, Play Now, playoffs, and more — all powered by the game already in this project.</p>
+            <button class="launch-button" id="launch-button" type="button">PLAY AS GUEST <span aria-hidden="true">→</span></button>
+            <span class="launch-note">YOUR PROGRESS SAVES IN THIS BROWSER</span>
+            <p class="launch-error" id="launch-error" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="game-foot">
+          <span><span class="status-dot"></span><span id="phase-caption">Load the full game, then choose from all available modes.</span></span>
+          <span class="field-label">GRIDIRON BLITZ <span>·</span> EST. 2026</span>
+        </div>
+      </section>
+
+      <section class="controls-panel" aria-label="Game controls">
+        <div class="controls-intro">
+          <span class="eyebrow">ON THE FIELD</span>
+          <strong>Make your move.</strong>
+          <span>Controls work on keyboard, gamepad, and touch.</span>
+        </div>
+        <div class="keyboard-controls">
+          <div class="control-item"><span>Move</span><span class="key-cluster"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div>
+          <div class="control-item"><span>Sprint</span><kbd class="wide-key">SHIFT</kbd></div>
+          <div class="control-item"><span>Juke</span><kbd class="wide-key">J / L</kbd></div>
+          <div class="control-item"><span>Pass / snap</span><kbd class="wide-key">ENTER / SPACE</kbd></div>
+          <div class="control-item"><span>Pause</span><kbd class="wide-key">ESC</kbd></div>
+        </div>
+        <div class="touch-controls" aria-label="Touch controls">
+          <div class="touch-dpad" aria-label="Move player">
+            <button type="button" data-key="w" aria-label="Move up">↑</button>
+            <button type="button" data-key="a" aria-label="Move left">←</button>
+            <button type="button" data-key="s" aria-label="Move down">↓</button>
+            <button type="button" data-key="d" aria-label="Move right">→</button>
+          </div>
+          <div class="touch-actions">
+            <button type="button" data-key="Shift">SPRINT</button>
+            <button type="button" data-action="snap">SNAP</button>
+            <button type="button" data-action="pass">PASS</button>
+            <button type="button" data-action="juke">JUKE</button>
+            <button type="button" data-action="switch">SWITCH</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>BUILT FOR THE LOVE OF THE GAME</span>
+        <button class="text-button" id="help-button" type="button">HOW TO PLAY <span aria-hidden="true">↗</span></button>
+      </footer>
+
+      <dialog class="help-dialog" id="help-dialog">
+        <form method="dialog">
+          <button class="dialog-close" aria-label="Close help">×</button>
+          <span class="eyebrow">QUICK PLAY GUIDE</span>
+          <h2>Call the play. Own the field.</h2>
+          <p>Choose Play Now from the in-game menu. Select a play, then press <kbd>SPACE</kbd> to snap the ball. Move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys. Hold <kbd>SHIFT</kbd> to sprint.</p>
+          <p>Press <kbd>ENTER</kbd> or click the field to pass. Use <kbd>J</kbd> or <kbd>L</kbd> to juke and <kbd>ESC</kbd> to pause. The touch controls work on phones and tablets.</p>
+          <button class="button button-primary">GOT IT <span aria-hidden="true">→</span></button>
+        </form>
+      </dialog>
+    </main>
+    <script type="module" src="./game/main.ts"></script>
+  </body>
+</html>

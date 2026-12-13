@@ -140,6 +140,7 @@ import {
 } from "./franchise";
 import { drawFranchiseHub, hubRects, type HubView } from "./franchise/Franchise hub/hub";
 import { drawDepthChart } from "./UI/depthChart";
+import type { MainMenuModel } from "./ui/types";
 import { offseasonMoraleReset, type MoraleState } from "./franchise/morale";
 import { OFFSEASON_STEPS, nextOffseasonStep, runTrainingCamp, type OffseasonStep } from "./franchise/offseason";
 import { ensureGoals, completeGoal, upgradeTraining, checkGoals } from "./franchise/goals";
@@ -1793,6 +1794,42 @@ export class GameEngine {
   /** Return the current game phase so the overlay can show/hide controls. */
   public getPhase(): GamePhase {
     return this.state.phase;
+  }
+
+  public getMainMenuView(): MainMenuModel | null {
+    if (this.state.phase !== "main_menu") return null;
+    return {
+      userName: this.state.userName,
+      guestMode: this.state.guestMode,
+      coins: this.state.gridironCoins,
+      focusIndex: this._mainMenuFocusIndex,
+    };
+  }
+
+  public activateMainMenuOption(id: string): boolean {
+    if (this.state.phase !== "main_menu") return false;
+    const optionIndex = this._menuButtons().findIndex(([optionId]) => optionId === id);
+    if (optionIndex < 0) return false;
+    const button = this._mainMenuLayout().buttons[optionIndex];
+    if (!button) return false;
+    this._mainMenuFocusIndex = optionIndex;
+    this.checkMainMenuClick(button.bx + button.w / 2, button.by + button.h / 2);
+    return true;
+  }
+
+  public activateMainMenuAction(action: "highlights" | "sign-out"): boolean {
+    if (this.state.phase !== "main_menu") return false;
+    const layout = this._mainMenuLayout();
+    const target = action === "highlights" ? layout.highlightsBtn : layout.signOutBtn;
+    this.checkMainMenuClick(target.bx + target.w / 2, target.by + target.h / 2);
+    return true;
+  }
+
+  public releaseAllInputs(): void {
+    this.keys.clear();
+    this.keysJP.clear();
+    this.mouse.down = false;
+    this.activeSlider = null;
   }
   public getPendingExport(): string | null { return this._pendingExport; }
   public clearPendingExport(): void { this._pendingExport = null; }
@@ -5227,8 +5264,15 @@ private startNextPlayoffGame() {
   // ─── PHASE: COIN TOSS ────────────────────────────────
   private doCoinToss(dt: number) {
     const s = this.state;
-    // Phase A: waiting for user to call heads or tails — no timer advance
-    if (!s.coinTossUserPick) return;
+    if (!s.coinTossUserPick) {
+      const callHeads = this.keysJP.has("ArrowLeft") || this.keysJP.has("h") || this.keysJP.has("H");
+      const callTails = this.keysJP.has("ArrowRight") || this.keysJP.has("t") || this.keysJP.has("T");
+      if (callHeads || callTails || this.keysJP.has("Enter") || this.keysJP.has(" ")) {
+        s.coinTossUserPick = callTails ? "tails" : "heads";
+        s.phaseTimer = 0;
+      }
+      return;
+    }
 
     s.phaseTimer += dt;
 
@@ -5247,6 +5291,23 @@ private startNextPlayoffGame() {
         s.possession = s.coinTossWinner;
         s.kickingTeam = s.coinTossWinner === "home" ? "away" : "home";
       }
+    }
+
+    if (
+      s.coinTossWinner === s.controlledTeam &&
+      !s.coinTossElect &&
+      (this.keysJP.has("ArrowLeft") ||
+        this.keysJP.has("ArrowRight") ||
+        this.keysJP.has("Enter") ||
+        this.keysJP.has(" "))
+    ) {
+      s.coinTossElect = this.keysJP.has("ArrowRight") ? "kick" : "receive";
+      s.possession = s.coinTossElect === "receive"
+        ? s.coinTossWinner
+        : s.coinTossWinner === "home" ? "away" : "home";
+      s.kickingTeam = s.coinTossElect === "kick"
+        ? s.coinTossWinner
+        : s.coinTossWinner === "home" ? "away" : "home";
     }
 
     // Phase D: election resolved — advance on Space/Enter or after 6 s
@@ -13037,7 +13098,7 @@ private doOffenseAI(dt: number): void {
       return;
     }
     if (ph === "main_menu") {
-      this.rMainMenu();
+      // The DOM menu owns presentation; GameEngine retains mode selection and state.
       return;
     }
     if (ph === "coming_soon") {
@@ -16586,8 +16647,14 @@ private _matchPrepLayout() {
   const touch = layout.narrow;
   const teamArrows = this._matchPrepTeamArrowLayout(layout);
 
-  const AT = s.awayTeam ?? { abbr: "AWY", name: "Away", city: "Away", primary: "#1e88e5", secondary: "#ffffff" };
-  const HT = s.homeTeam ?? { abbr: "HOM", name: "Home", city: "Home", primary: "#e53935", secondary: "#ffffff" };
+  const AT: NFLTeam = s.awayTeam ?? {
+    abbr: "AWY", name: "Away", city: "Away", tier: "Pro",
+    primary: "#1e88e5", secondary: "#ffffff", textColor: "#ffffff",
+  };
+  const HT: NFLTeam = s.homeTeam ?? {
+    abbr: "HOM", name: "Home", city: "Home", tier: "Pro",
+    primary: "#e53935", secondary: "#ffffff", textColor: "#ffffff",
+  };
 
   // Safe state & option fallbacks
   const weather = s.settings?.weather ?? "Clear";
@@ -19259,6 +19326,10 @@ private _matchPrepLayout() {
       ctx.fillStyle = "#88ccff";
       ctx.font = 'bold 17px "Courier New",monospace';
       ctx.fillText("TAILS", cx2 + 102, bty + 28);
+      ctx.fillStyle = "#8899aa";
+      ctx.font = '10px "Courier New",monospace';
+      ctx.fillText("[H / ←]", cx2 - 102, bty + 60);
+      ctx.fillText("[T / →]", cx2 + 102, bty + 60);
       return;
     }
 
@@ -19319,6 +19390,9 @@ private _matchPrepLayout() {
       ctx.fillStyle = "#88ffcc";
       ctx.font = 'bold 15px "Courier New",monospace';
       ctx.fillText("RECEIVE", cx2 - 107, bty + 28);
+      ctx.fillStyle = "#8899aa";
+      ctx.font = '10px "Courier New",monospace';
+      ctx.fillText("[← / ENTER]", cx2 - 107, bty + 59);
 
       // KICK
       ctx.fillStyle = "#4a1a1a";
@@ -19331,6 +19405,9 @@ private _matchPrepLayout() {
       ctx.fillStyle = "#ffcccc";
       ctx.font = 'bold 15px "Courier New",monospace';
       ctx.fillText("KICK", cx2 + 107, bty + 28);
+      ctx.fillStyle = "#8899aa";
+      ctx.font = '10px "Courier New",monospace';
+      ctx.fillText("[→]", cx2 + 107, bty + 59);
     } else if (s.coinTossElect) {
       // ── Phase D: summary ─────────────────────────────────────────────
       const receiver = s.possession === "home" ? s.homeTeam : s.awayTeam;
@@ -31240,8 +31317,14 @@ private _rollNewDrivePersonality() {
       const EYE_COLOR_MAP: readonly import('./staffProfile').EyeColor[] = [
         'brown','blue','green','hazel','gray','amber',
       ] as const;
+      const BODY_TYPE_MAP: Record<typeof a.body.type, import('./staffProfile').BodyType> = {
+        athletic: 'average',
+        lean: 'lean',
+        heavy: 'large',
+        muscular: 'stocky',
+      };
       return {
-        bodyType:   (a.body.type as import('./staffProfile').BodyType) ?? 'athletic',
+        bodyType:   BODY_TYPE_MAP[a.body.type],
         heightIn:   career.height ?? 72,
         weightLb:   career.weight ?? 190,
         skinTone:   a.skin.tone ?? 4,
